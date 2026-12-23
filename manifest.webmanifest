@@ -1,6 +1,6 @@
 {
-  "name": "Beadboard \u2014 bead pattern maker",
-  "short_name": "Beadboard",
+  "name": "PegPop \u2014 bead pattern maker",
+  "short_name": "PegPop",
   "description": "Turn photos and pixel art into 2.6 mm MARD fuse bead patterns.",
   "start_url": "./",
   "scope": "./",
