@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Beadboard — images to MARD bead patterns</title>
+<title>PegPop — images to MARD bead patterns</title>
 <meta name="description" content="Turn photos and pixel art into 2.6 mm MARD fuse bead patterns.">
 <meta name="theme-color" content="#0D1014">
 <!-- Installable: iOS uses the apple-* tags, everything else uses the manifest. -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Beadboard">
+<meta name="apple-mobile-web-app-title" content="PegPop">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -455,7 +455,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   padding-top:env(safe-area-inset-top, 0px);
   padding-bottom:env(safe-area-inset-bottom, 0px);
 }
-/* An optional light palette, switched only by Beadboard itself. It is keyed
+/* An optional light palette, switched only by PegPop itself. It is keyed
    to its own attribute: the Claude viewer sets data-theme to match its own
    mode, which used to flip the app to light on a light-mode Mac. */
 :root[data-bb-theme="light"]{
@@ -865,7 +865,7 @@ footer p{margin:0 0 7px}
 <div class="app" id="app">
 
   <header class="mast">
-  <h1>Beadboard</h1>
+  <h1>PegPop</h1>
 </header>
 
   <nav class="viewtabs" role="tablist">
@@ -3787,6 +3787,9 @@ async function saveSwatchPDF(){
 
 /* ============================ library & board ============================ */
 
+/* The app was called Beadboard until v37. The "beadboard:" storage keys and
+   the "beadboard-library" export format keep the old name on purpose:
+   changing them would orphan the designs people have already saved. */
 const LIB_KEY = "beadboard:library";
 let library = [];          // {id, name, w, h, rle}
 let pendingDelete = null;  // library id awaiting confirmation
@@ -4996,12 +4999,12 @@ $("libexport").addEventListener("click", () => {
   const data = JSON.stringify({ format: "beadboard-library", version: 3, designs: library, calibration: calib, checked: [...checked] }, null, 1);
   if (standalone) {
     const url = URL.createObjectURL(new Blob([data], {type:"application/json"}));
-    const a = document.createElement("a"); a.href = url; a.download = "beadboard-library.json";
+    const a = document.createElement("a"); a.href = url; a.download = "pegpop-library.json";
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     $("libmsg").textContent = "Exported.";
   } else if (downloads) {
-    downloads.save({ filename: "beadboard-library.json", data })
+    downloads.save({ filename: "pegpop-library.json", data })
       .then(() => { $("libmsg").textContent = "Exported."; })
       .catch(() => { $("libmsg").textContent = ""; });
   } else $("libmsg").textContent = "Saving files isn't available here.";
@@ -5029,7 +5032,7 @@ $("libfile").addEventListener("change", e => {
       pendingImport = { designs, calibration, progress };
       $("libmsg").textContent = "";
       renderImportAsk();
-    } catch(err) { pendingImport = null; renderImportAsk(); $("libmsg").textContent = "That file isn't a Beadboard library."; }
+    } catch(err) { pendingImport = null; renderImportAsk(); $("libmsg").textContent = "That file isn't a PegPop library."; }
     e.target.value = "";
   };
   r.readAsText(f);
