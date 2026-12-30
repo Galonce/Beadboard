@@ -1,10 +1,10 @@
-# Beadboard
+# PegPop
 
 Turn photos and pixel art into 2.6 mm fuse bead patterns, coded to the 221-color MARD palette. An installable, offline web app for iPad and iPhone, built for making bead art with kids.
 
-**[Open Beadboard →](https://galonce.github.io/Beadboard/)**
+**[Open PegPop →](https://galonce.github.io/Beadboard/)**
 
-![Beadboard on an iPad: six pixel-art designs laid out on one 52-peg board, with the combined bead list beside it](screenshot.png)
+![PegPop on an iPad: six pixel-art designs laid out on one 52-peg board, with the combined bead list beside it](screenshot.png)
 
 ## What it does
 
@@ -32,7 +32,7 @@ Designs and color adjustments are stored on each device. Use **Export** and **Im
 
 ## Maintaining it
 
-**Updating the app.** Replace `index.html`, then change `CACHE` in `sw.js` to the next version number, for example `beadboard-v36` to `beadboard-v37`. Without the bump, installed copies keep serving the old version from their offline cache. Reopen the app while online to pick up the change.
+**Updating the app.** Replace `index.html`, then change `CACHE` in `sw.js` to the next version number, for example `pegpop-v37` to `pegpop-v38`. Without the bump, installed copies keep serving the old version from their offline cache. Reopen the app while online to pick up the change.
 
 **Replacing the icons.** Swap these files, keeping the exact names and pixel sizes:
 
